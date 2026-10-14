@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ryuznro.github.io/univnote-site/sitemap.xml

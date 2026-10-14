@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn PDF textbooks into a place to solve problems and test yourself. UnivNote for iPad and Apple Pencil. Try 20 notes free; no subscription or ads.">
+  <link rel="canonical" href="https://ryuznro.github.io/univnote-site/">
+  <link rel="alternate" hreflang="en" href="https://ryuznro.github.io/univnote-site/"><link rel="alternate" hreflang="ko" href="https://ryuznro.github.io/univnote-site/ko/"><link rel="alternate" hreflang="x-default" href="https://ryuznro.github.io/univnote-site/">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>UnivNote — PDF study notes for iPad</title>
+  <link rel="icon" type="image/png" href="assets/univnote-icon.png">
+  <style>
+    :root { color-scheme: light; --paper:#f8f7f3; --ink:#172a43; --muted:#566170; --blue:#2156c8; --line:#d9ddd9; --soft:#eceee8; --white:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-underline-offset:4px; }
+    a:hover { text-decoration-thickness:2px; }
+    a:focus-visible, summary:focus-visible { outline:3px solid var(--blue); outline-offset:6px; border-radius:3px; }
+    img { display:block; max-width:100%; height:auto; }
+    figure, h1, h2, h3, p { margin:0; }
+    .wrap { width:min(1200px,calc(100% - 80px)); margin-inline:auto; }
+    .skip { position:fixed; z-index:10; top:-100px; left:16px; padding:12px 20px; background:var(--ink); color:white; }
+    .skip:focus { top:16px; }
+    header { border-bottom:1px solid var(--line); }
+    .nav { min-height:94px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:inline-flex; align-items:center; gap:11px; font-size:23px; font-weight:750; letter-spacing:-.8px; text-decoration:none; }
+    .brand img { width:39px; height:39px; border-radius:10px; }
+    .nav-links { display:flex; align-items:center; gap:28px; font-size:14px; font-weight:600; }
+    .nav-links a { text-decoration:none; }
+    .nav-links .nav-cta { display:inline-flex; align-items:center; min-height:44px; padding:10px 17px; border:1px solid var(--ink); border-radius:6px; }
+    .hero { display:grid; grid-template-columns:1.02fr 1fr; align-items:center; gap:58px; padding-top:74px; padding-bottom:76px; }
+    .eyebrow { font-size:11px; font-weight:750; letter-spacing:1.6px; text-transform:uppercase; }
+    .hero .eyebrow { color:var(--blue); margin-bottom:21px; }
+    h1 { max-width:11em; font-size:clamp(40px,4.45vw,62px); line-height:1.035; font-weight:650; letter-spacing:-2.7px; }
+    h1 em { font-style:normal; color:var(--blue); }
+    .intro { color:var(--muted); max-width:31em; margin-top:25px; font-size:18px; line-height:1.6; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:18px 24px; margin-top:29px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:22px; padding:15px 22px; border-radius:6px; background:var(--blue); color:var(--white); text-decoration:none; font-weight:650; font-size:15px; }
+    .button:hover { background:#1645aa; text-decoration:none; }
+    .text-link { font-size:14px; font-weight:600; }
+    .hero-note { margin-top:15px; color:var(--muted); font-size:12px; }
+    .hero-photo { position:relative; padding-top:34px; }
+    .photo-label { position:absolute; top:0; left:0; color:var(--muted); font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+    .hero-photo img { width:100%; aspect-ratio:1.08; object-fit:cover; object-position:right center; border-radius:4px; }
+    .hero-photo figcaption { display:flex; justify-content:space-between; gap:24px; padding-top:15px; font-size:12px; color:var(--muted); }
+    .caption-number { color:var(--blue); font-variant-numeric:tabular-nums; }
+    .value-strip { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding-block:23px; }
+    .value-strip p { text-align:center; color:var(--muted); font-size:13px; }
+    .value-strip p + p { border-left:1px solid var(--line); }
+    .value-strip strong { display:block; font-size:18px; color:var(--ink); font-weight:650; }
+    .study { padding-top:80px; padding-bottom:80px; }
+    .section-heading { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:58px; margin-bottom:40px; }
+    .section-heading .eyebrow { margin-bottom:14px; color:var(--blue); }
+    h2 { font-size:clamp(29px,3vw,41px); line-height:1.13; letter-spacing:-1.5px; font-weight:650; max-width:17em; }
+    .section-heading > p { max-width:26em; font-size:16px; color:var(--muted); padding-bottom:3px; }
+    .workflow { display:grid; grid-template-columns:1fr 1fr; column-gap:58px; }
+    .feature { padding:25px 0 27px; border-top:1px solid var(--line); display:grid; grid-template-columns:32px 1fr; gap:16px; }
+    .feature-number { font-size:12px; color:var(--blue); font-variant-numeric:tabular-nums; padding-top:4px; }
+    h3 { font-size:20px; font-weight:650; letter-spacing:-.4px; line-height:1.3; }
+    .feature p { color:var(--muted); margin-top:10px; max-width:30em; font-size:15px; }
+    .try-section { display:grid; grid-template-columns:1.04fr 1fr; background:var(--soft); border-radius:6px; overflow:hidden; }
+    .try-section figure { margin:0; }
+    .try-section figure img { width:100%; height:100%; min-height:380px; object-fit:cover; object-position:45% center; }
+    .try-section figure video { display:block; width:100%; height:auto; aspect-ratio:1; background:#101f34; }
+    .try-section figcaption { padding:16px 24px; font-size:14px; color:var(--muted); }
+    .try-copy { padding:48px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+    .try-copy .eyebrow { color:var(--blue); margin-bottom:18px; }
+    .try-copy h2 { max-width:12em; font-size:35px; }
+    .try-copy > p { color:var(--muted); font-size:15px; margin-top:20px; max-width:26em; }
+    .challenge-steps { margin:20px 0 0; padding-left:20px; max-width:28em; color:var(--muted); font-size:15px; }
+    .challenge-steps li + li { margin-top:10px; }
+    .challenge-steps strong { color:var(--ink); }
+    .try-copy .text-link { margin-top:26px; }
+    .download-note { margin-top:9px; color:var(--muted); font-size:11px; }
+    .closing { display:flex; justify-content:space-between; align-items:center; gap:42px; padding-block:72px; border-bottom:1px solid var(--line); }
+    .closing h2 { font-size:34px; }
+    .closing p { margin-top:12px; font-size:15px; color:var(--muted); }
+    .closing .button { flex-shrink:0; }
+    .questions { padding-top:68px; max-width:850px; margin-inline:auto; }
+    .questions h2 { margin-bottom:24px; }
+    .questions details { border-top:1px solid var(--line); padding:19px 0; margin:0; font-size:15px; }
+    .questions summary { color:var(--ink); font-size:17px; font-weight:650; width:100%; }
+    .questions details p { margin-top:13px; max-width:48em; line-height:1.65; }
+    .resources { padding-top:34px; padding-bottom:26px; display:grid; grid-template-columns:1fr 2fr; gap:36px; }
+    .resources h2 { font-size:18px; letter-spacing:-.4px; }
+    .resources > div > p { font-size:12px; margin-top:8px; color:var(--muted); }
+    .asset-links { display:flex; gap:12px 24px; flex-wrap:wrap; align-content:start; font-size:13px; }
+    details { font-size:12px; color:var(--muted); margin-top:20px; }
+    summary { cursor:pointer; width:fit-content; }
+    details p { margin-top:10px; max-width:64em; }
+    footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px 28px; padding-block:22px 32px; color:var(--muted); font-size:11px; }
+    footer .footer-links { display:flex; gap:20px; }
+    @media (min-width:1500px) { .hero { padding-top:92px; padding-bottom:92px; } }
+    @media (max-width:1000px) { .wrap { width:calc(100% - 48px); } .hero { gap:32px; padding-top:48px; padding-bottom:48px; } h1 { font-size:46px; letter-spacing:-2px; } .intro { font-size:16px; } .hero-photo img { aspect-ratio:.9; } .section-heading,.workflow { column-gap:32px; } .try-copy { padding:32px; } .try-copy h2 { font-size:30px; } }
+    @media (max-width:700px) { .wrap { width:calc(100% - 36px); } .nav { min-height:76px; } .brand { font-size:21px; } .brand img { width:34px; height:34px; border-radius:9px; } .nav-links { gap:14px; font-size:12px; } .nav-links .wide-link { display:none; } .nav-links .nav-cta { padding:8px 12px; } .hero { grid-template-columns:1fr; gap:38px; padding-top:38px; padding-bottom:35px; } h1 { font-size:clamp(39px,9vw,55px); letter-spacing:-1.9px; max-width:12em; } .hero .eyebrow { font-size:10px; margin-bottom:18px; } .intro { margin-top:21px; max-width:30em; } .hero-photo { padding-top:24px; } .hero-photo img { aspect-ratio:1.32; object-position:right center; } .hero-photo figcaption { font-size:11px; } .value-strip { padding-block:18px; } .value-strip strong { font-size:16px; } .value-strip p { font-size:11px; padding-inline:8px; } .study { padding-block:48px 30px; } .section-heading { grid-template-columns:1fr; gap:20px; margin-bottom:30px; } .section-heading > p { max-width:33em; } .workflow { grid-template-columns:1fr; } .feature { padding-block:23px; gap:10px; } .try-section { grid-template-columns:1fr; } .try-section figure img { min-height:0; aspect-ratio:1.6; height:auto; } .try-copy { padding:32px 26px 36px; } .try-copy h2 { max-width:13em; } .closing { flex-direction:column; align-items:flex-start; gap:28px; padding-block:45px; } .closing h2 { font-size:30px; } .resources { grid-template-columns:1fr; gap:22px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @media print { body { background:white; font-size:11pt; } .wrap { width:100%; } .nav { min-height:60px; } .hero { padding-block:24px; gap:24px; } h1 { font-size:34px; } .intro { font-size:13px; } .hero-photo img { max-height:320px; } .study { padding-block:30px; } .feature { break-inside:avoid; } .try-section { break-inside:avoid; } .try-copy { padding:24px; } .try-section figure img { min-height:260px; } .closing { padding-block:30px; } .resources { break-inside:avoid; } .skip, .nav-links { display:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#main"><img src="assets/univnote-icon.png" alt="" width="39" height="39">UnivNote</a>
+      <div class="nav-links">
+        <a class="wide-link" href="#study">The study workflow</a>
+        <a class="wide-link" href="#resources">Press assets</a>
+        <a href="ko/" lang="ko" hreflang="ko">한국어</a>
+        <a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6763764042?pt=128822791&amp;ct=univnote_site_202610&amp;mt=8">Get UnivNote <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">PDF study notes · iPad + Apple Pencil</p>
+        <h1 id="hero-title">Turn PDF textbooks into a place to <em>solve problems and test yourself.</em></h1>
+        <p class="intro">Make room for your working. Keep answers on a separate layer. Hide them, try again, and check what you know.</p>
+        <div class="actions">
+          <a class="button" href="https://apps.apple.com/app/apple-store/id6763764042?pt=128822791&amp;ct=univnote_site_202610&amp;mt=8">Try UnivNote free <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#try">Watch the 25-second iPad demo <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-note">Up to 20 notes free. No subscription. No ads.</p>
+      </div>
+      <figure class="hero-photo">
+        <span class="photo-label">A real study desk, a real iPad</span>
+        <img src="assets/univnote-ipad-textbook.jpeg" alt="A photographed iPad running UnivNote, with a physics textbook, handwritten diagrams and the layer panel visible." width="6016" height="4012" fetchpriority="high">
+        <figcaption><span>Your reading and your working, together.</span><span class="caption-number" aria-hidden="true">01 / 02</span></figcaption>
+      </figure>
+    </section>
+    <div class="value-strip" aria-label="Pricing and supported devices">
+      <p><strong>20 notes free</strong>Start with your own PDFs</p>
+      <p><strong>$9.99 once</strong>Unlimited Notes · US price</p>
+      <p><strong>iPad at the desk</strong>Also on iPhone and Mac</p>
+    </div>
+    <section class="study" id="study" aria-labelledby="study-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Read. Work it out. Recall.</p><h2 id="study-title">Build a study routine around the material you already have.</h2></div>
+        <p>Textbooks, lecture slides, problem sets. Bring a PDF and make space for the part of studying that happens in your own handwriting.</p>
+      </div>
+      <div class="workflow">
+        <article class="feature"><span class="feature-number" aria-hidden="true">01</span><div><h3>Room to work it out</h3><p>Extend any of the PDF’s four margins. Keep calculations and explanations beside the problem.</p></div></article>
+        <article class="feature"><span class="feature-number" aria-hidden="true">02</span><div><h3>Answers you can put away</h3><p>Write solutions on a separate layer. Hide the layer for another attempt; reveal it when you’re ready to check.</p></div></article>
+        <article class="feature"><span class="feature-number" aria-hidden="true">03</span><div><h3>The same page as your book</h3><p>Set PDF page 7 to displayed page 1 when that’s where the book begins. Use the printed page numbers to find your place.</p><p><a href="guides/pdf-page-numbers-ipad/">Find your page offset and follow the guide</a></p></div></article>
+        <article class="feature"><span class="feature-number" aria-hidden="true">04</span><div><h3>Hear that explanation again</h3><p>Record while taking notes. During playback, tap handwriting made in the recording to jump to that moment in the audio.</p></div></article>
+      </div>
+    </section>
+    <section class="try-section" id="try" aria-labelledby="try-title">
+      <figure>
+        <video controls playsinline preload="metadata" poster="assets/univnote-video-poster.jpg" aria-label="25-second UnivNote demonstration: hide a solution, try again on another layer, then reveal earlier work.">
+          <source src="assets/univnote-hide-retry-reveal-en.mp4" type="video/mp4">
+          <a href="assets/univnote-hide-retry-reveal-en.mp4">Watch the 25-second iPad demonstration</a>
+        </video>
+        <figcaption>A real iPad study session, trimmed at its original speed. The practice PDF is a separate worksheet you can use to try this workflow.</figcaption>
+      </figure>
+      <div class="try-copy">
+        <p class="eyebrow">Take it for a study session</p>
+        <h2 id="try-title">One problem.<br>Two attempts.</h2>
+        <ol class="challenge-steps">
+          <li><strong>Open the practice PDF.</strong> On iPad, share it to UnivNote. Start with the triangle on page 1; keep the answer key on page 2 out of view.</li>
+          <li><strong>Write your solution on one layer.</strong> Keep the steps together so you can hide the whole attempt.</li>
+          <li><strong>Hide it and try again.</strong> Select another visible layer, solve again, then reveal your first attempt to compare.</li>
+        </ol>
+        <a class="text-link" href="assets/univnote-study-demo.pdf">Open the practice PDF <span aria-hidden="true">↗</span></a>
+        <span class="download-note">Original two-page worksheet · Start within the 20-note free limit.</span>
+      </div>
+    </section>
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Before your first study session</h2>
+      <details open><summary>Does “20 notes free” mean only 20 PDF pages?</summary><p>No. A multipage PDF imported as one note counts as one note. The free allowance is up to 20 notes in your library, not 20 pages. Start with a textbook or lecture PDF you already use.</p></details>
+      <details><summary>Can I try the study tools before buying?</summary><p>Yes. On iPad, you can write on PDFs, extend margins, hide and reveal handwriting layers, and use recordings linked to your handwriting within the free note allowance. Unlimited Notes removes the note-count limit; these study tools do not require that purchase.</p></details>
+      <details><summary>What happens when I reach 20 notes?</summary><p>You can keep opening and editing your existing notes. Creating or importing another new note brings up the Unlimited Notes purchase option. Notes in Trash are excluded from the active count.</p></details>
+      <details><summary>What does the $9.99 purchase unlock?</summary><p>Unlimited Notes lets you keep adding separate textbooks, course materials and notebooks without managing a note-count limit. It is a one-time lifetime purchase, with no subscription. $9.99 is the US price; the purchase screen shows your local App Store price. Open Settings → Support → Unlimited Notes when you want to upgrade.</p></details>
+      <details><summary>Can I use my purchase on iPhone, iPad and Mac?</summary><p>Use the Apple Account you purchased with. If Unlimited Notes is not shown as active, open Settings → Support → Unlimited Notes and choose Restore Purchase. Your note files are separate from the purchase: choose iCloud during the introduction, or configure it in Settings → Sync, to use the same notes across devices.</p></details>
+    </section>
+    <section class="closing" aria-labelledby="closing-title">
+      <div><h2 id="closing-title">Start with the next page.</h2><p>20 notes free. Unlimited Notes for $9.99 once in the US.<br>No subscription. No ads.</p></div>
+      <a class="button" href="https://apps.apple.com/app/apple-store/id6763764042?pt=128822791&amp;ct=univnote_site_202610&amp;mt=8">Find UnivNote on the App Store <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="resources" id="resources" aria-labelledby="resources-title">
+      <div><h2 id="resources-title">For a closer look</h2><p>Product copy and original photo files.</p></div>
+      <div>
+        <div class="asset-links">
+          <a href="press-blurb.txt" download>Short product blurb</a>
+          <a href="assets/univnote-icon.png" download>App icon</a>
+          <a href="assets/univnote-ipad-textbook.jpeg" download>Textbook photo</a>
+          <a href="assets/univnote-ipad-geometry.jpeg" download>Geometry photo</a>
+        </div>
+        <details><summary>Photo and product details</summary><p>Photographs show UnivNote on a real iPad; the interface may differ from the current release. The pictured textbook is not included. iPad with Apple Pencil is the recommended setup; iPhone and Mac are also supported. Requires iOS/iPadOS 18 or macOS 15 or later. US price checked October 2, 2026; see the App Store for current local pricing.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>UnivNote · By Jeonghwan Ryu</span><div class="footer-links"><a href="https://apps.apple.com/app/apple-store/id6763764042?pt=128822791&amp;ct=univnote_site_202610&amp;mt=8">App Store</a><a href="https://ryuznro.github.io/univnote-legal/privacy">Privacy policy</a></div></footer>
+</body>
+</html>
